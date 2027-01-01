@@ -1,0 +1,5 @@
+<%- include('head') %><h1>My bookings and history</h1><% bookings.forEach(b => { %><article><h3><%= b.serviceName %> - ₹<%= b.price %></h3>
+<p><%= b.date %> <%= b.time %> · <%= b.provider?.name %> · <b><%= b.status %></b></p><a href="/bookings/<%= b.id %>/invoice">Summary / invoice</a>
+<% if (['Pending','Accepted'].includes(b.status)) { %><form method="post" action="/bookings/<%= b.id %>/cancel"><input type="hidden" name="_csrf" value="<%= csrf %>"><button>Cancel</button></form><% } %>
+<% if (b.status === 'Completed' && !b.rating) { %><form method="post" action="/bookings/<%= b.id %>/review" class="row"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="number" name="rating" min="1" max="5" placeholder="1-5" required><input name="review" placeholder="Feedback"><button>Submit review</button></form><% } %>
+<% if (b.rating) { %><p>Your rating: ★ <%= b.rating %></p><% } %></article><% }) %><% if (!bookings.length) { %><p>No bookings yet.</p><% } %><%- include('foot') %>

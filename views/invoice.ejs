@@ -1,0 +1,3 @@
+<%- include('head') %><h1><%= b.status === 'Completed' ? 'Invoice' : 'Booking summary' %></h1><table>
+<% [['Booking ID', b.id], ['Customer', b.customer?.name], ['Provider', b.provider?.name], ['Service', b.serviceName], ['Date and time', b.date + ' ' + b.time], ['Address', b.address], ['Status', b.status], ['Amount', '₹' + b.price]].forEach(([k, v]) => { %><tr><th><%= k %></th><td><%= v %></td></tr><% }) %></table>
+<p>Press Ctrl+P to print or save as PDF.</p><%- include('foot') %>

@@ -1,0 +1,7 @@
+<%- include('head') %><h1>Provider dashboard</h1><p>Account status: <b><%= user.approval %></b></p>
+<h2>My services</h2><% [...services, null].forEach(s => { %><form class="row" method="post" action="/provider/services<%= s ? '/' + s.id : '' %>"><input type="hidden" name="_csrf" value="<%= csrf %>">
+<input name="name" value="<%= s?.name %>" placeholder="Service name" required><input name="description" value="<%= s?.description %>" placeholder="Description" required><input type="number" name="price" min="0" value="<%= s?.price %>" placeholder="Charge ₹" required>
+<select name="category"><% categories.forEach(c => { %><option value="<%= c.id %>" <%= s && String(s.category) === c.id ? 'selected' : '' %>><%= c.name %></option><% }) %></select><button><%= s ? 'Save' : 'Add service' %></button>
+<% if (s) { %><button formaction="/provider/remove/<%= s.id %>">Remove</button><% } %></form><% }) %>
+<h2>Booking requests</h2><% bookings.forEach(b => { %><article><b><%= b.serviceName %></b> - <%= b.customer?.name %> <%= b.customer?.phone %><p><%= b.date %> <%= b.time %>, <%= b.address %> · <b><%= b.status %></b> · <a href="/bookings/<%= b.id %>/invoice">Summary</a></p>
+<form class="row" method="post" action="/provider/bookings/<%= b.id %>"><input type="hidden" name="_csrf" value="<%= csrf %>"><% (NEXT[b.status] || []).forEach(n => { %><button name="status" value="<%= n %>"><%= n %></button><% }) %></form></article><% }) %><%- include('foot') %>

@@ -1,0 +1,5 @@
+<%- include('head') %><h1>Book a service</h1>
+<form class="row"><input name="q" value="<%= q %>" placeholder="Search services">
+<select name="category"><option value="">All categories</option><% categories.forEach(c => { %><option value="<%= c.id %>" <%= c.id === category ? 'selected' : '' %>><%= c.name %></option><% }) %></select><button>Search</button></form>
+<div class="grid"><% services.forEach(s => { %><article><h3><a href="/services/<%= s.id %>"><%= s.name %></a></h3><p><%= s.category?.name %> · <%= s.provider.name %></p><b>₹<%= s.price %></b></article><% }) %></div>
+<% if (!services.length) { %><p>No services found.</p><% } %><%- include('foot') %>

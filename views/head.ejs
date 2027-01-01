@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ServiceHub</title><link rel="stylesheet" href="/style.css"></head><body>
+<nav><a href="/"><b>ServiceHub</b></a>
+<% if (user) { %><a href="<%= user.role === 'customer' ? '/bookings' : '/' + user.role %>">Dashboard</a><a href="/profile">Profile</a>
+<form method="post" action="/logout"><input type="hidden" name="_csrf" value="<%= csrf %>"><button>Logout</button></form>
+<% } else { %><a href="/login">Login</a><a href="/register">Register</a><% } %></nav><main>
